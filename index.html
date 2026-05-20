@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百战程序员 - 让编程改变你的未来</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #1a1f36;
+            background: #f5f6fa;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: #fff; border-bottom: 1px solid #e2e5ee;
+            transition: box-shadow 0.3s;
+        }
+        .navbar.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+        .navbar .container {
+            display: flex; align-items: center; justify-content: space-between; height: 64px;
+        }
+        .logo {
+            font-size: 1.4rem; font-weight: 700; color: #1a3a6b;
+            letter-spacing: 0.5px;
+        }
+        .logo .accent { color: #2563eb; }
+        .nav-links { display: flex; gap: 36px; align-items: center; }
+        .nav-links a { font-size: 0.9rem; color: #4a5568; transition: color 0.2s; font-weight: 500; }
+        .nav-links a:hover { color: #2563eb; }
+        .btn-primary {
+            display: inline-block; padding: 10px 28px;
+            background: #2563eb; color: #fff; border: none; font-size: 0.9rem;
+            font-weight: 600; cursor: pointer; transition: background 0.2s;
+        }
+        .btn-primary:hover { background: #1d4ed8; }
+
+        .btn-outline {
+            display: inline-block; padding: 10px 28px;
+            border: 2px solid #2563eb; color: #2563eb;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-outline:hover { background: #2563eb; color: #fff; }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 160px 0 100px;
+            background: #fff;
+            border-bottom: 1px solid #e2e5ee;
+        }
+        .hero .container { display: flex; align-items: center; gap: 80px; }
+        .hero-text { flex: 1; }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; background: #eff6ff;
+            color: #2563eb; font-size: 0.8rem; font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .hero-text h1 {
+            font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px;
+            color: #0f172a;
+        }
+        .hero-text h1 .accent {
+            color: #2563eb;
+            position: relative;
+        }
+        .hero-text h1 .accent::after {
+            content: '';
+            position: absolute; bottom: 4px; left: 0; right: 0; height: 8px;
+            background: #dbeafe; z-index: -1;
+        }
+        .hero-text p { font-size: 1.1rem; color: #64748b; margin-bottom: 36px; max-width: 460px; line-height: 1.7; }
+        .hero-actions { display: flex; gap: 16px; }
+
+        .hero-visual { flex: 1; display: flex; justify-content: center; }
+        .hero-stats {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+            background: #fff; border: 1px solid #e2e5ee;
+        }
+        .hero-stat-item {
+            padding: 32px 28px; text-align: center;
+            border-right: 1px solid #e2e5ee; border-bottom: 1px solid #e2e5ee;
+        }
+        .hero-stat-item:nth-child(2n) { border-right: none; }
+        .hero-stat-item:nth-child(n+3) { border-bottom: none; }
+        .hero-stat-item .num { font-size: 2.2rem; font-weight: 800; color: #1a3a6b; display: block; }
+        .hero-stat-item .label { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+
+        /* ===== Divider Line ===== */
+        .section-divider {
+            height: 1px; background: linear-gradient(to right, transparent, #cbd5e1, transparent);
+        }
+
+        /* ===== Section Common ===== */
+        .section { padding: 100px 0; }
+        .section-alt { background: #fff; }
+        .section-header { margin-bottom: 64px; }
+        .section-header .section-label {
+            display: inline-block; font-size: 0.8rem; font-weight: 700; color: #2563eb;
+            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+        }
+        .section-header h2 { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+        .section-header p { color: #64748b; font-size: 1rem; }
+        .section-header.center { text-align: center; }
+
+        /* ===== Courses ===== */
+        .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .course-card {
+            background: #fff; border: 1px solid #e2e5ee; padding: 36px 28px;
+            transition: border-color 0.2s, transform 0.2s;
+            position: relative; overflow: hidden;
+        }
+        .course-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: #2563eb; transform: scaleX(0); transition: transform 0.2s;
+        }
+        .course-card:hover::before { transform: scaleX(1); }
+        .course-card:hover { border-color: #2563eb; transform: translateY(-4px); }
+        .course-icon { font-size: 2.2rem; margin-bottom: 20px; }
+        .course-card h3 { font-size: 1.15rem; color: #0f172a; margin-bottom: 8px; }
+        .course-card p { color: #64748b; font-size: 0.88rem; margin-bottom: 18px; line-height: 1.6; }
+        .course-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag {
+            display: inline-block; padding: 4px 12px;
+            font-size: 0.75rem; background: #f0f4ff; color: #2563eb;
+            font-weight: 600;
+        }
+
+        /* ===== Features ===== */
+        .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #e2e5ee; }
+        .feature-card {
+            text-align: center; padding: 48px 28px;
+            background: #fff;
+        }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+        .feature-card h3 { font-size: 1.05rem; color: #0f172a; margin-bottom: 8px; }
+        .feature-card p { color: #64748b; font-size: 0.83rem; line-height: 1.6; }
+
+        /* ===== Roadmap ===== */
+        .roadmap { background: #fff; }
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+        .timeline::before {
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+            width: 2px; background: #e2e5ee; transform: translateX(-50%);
+        }
+        .timeline-item { display: flex; align-items: flex-start; margin-bottom: 40px; position: relative; }
+        .timeline-item:nth-child(odd) { flex-direction: row; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-dot {
+            flex-shrink: 0; width: 16px; height: 16px;
+            background: #2563eb; border: 3px solid #fff;
+            margin: 10px calc(50% - 8px); z-index: 1; position: relative;
+            box-shadow: 0 0 0 3px #e2e5ee;
+        }
+        .timeline-content {
+            width: 42%; padding: 28px;
+            background: #f8f9fc; border: 1px solid #e2e5ee;
+        }
+        .timeline-content .phase {
+            font-size: 0.75rem; font-weight: 700; color: #2563eb;
+            text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px;
+        }
+        .timeline-content h3 { font-size: 1.1rem; color: #0f172a; margin-bottom: 6px; }
+        .timeline-content p { color: #64748b; font-size: 0.88rem; }
+
+        /* ===== Stats Banner ===== */
+        .stats-banner {
+            background: #1a3a6b; padding: 64px 48px; margin-top: 80px;
+        }
+        .stats-row { display: flex; justify-content: space-around; text-align: center; }
+        .stat-item h3 { font-size: 3rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
+        .stat-item span { color: #93a8c7; font-size: 0.9rem; }
+        .stat-divider { width: 1px; background: rgba(255,255,255,0.15); align-self: stretch; }
+
+        /* ===== Testimonials ===== */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .testimonial-card {
+            background: #fff; border: 1px solid #e2e5ee; padding: 36px 28px;
+        }
+        .testimonial-card .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+        .testimonial-card .quote { color: #475569; font-size: 0.9rem; margin-bottom: 24px; line-height: 1.7; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid #e2e5ee; }
+        .testimonial-author .avatar {
+            width: 44px; height: 44px; background: #1a3a6b; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.1rem;
+        }
+        .testimonial-author .info h4 { font-size: 0.92rem; color: #0f172a; }
+        .testimonial-author .info span { color: #94a3b8; font-size: 0.8rem; }
+
+        /* ===== Partners ===== */
+        .partners { background: #fff; }
+        .partner-logos { display: flex; justify-content: center; align-items: center; gap: 60px; flex-wrap: wrap; }
+        .partner-logo {
+            font-size: 1.1rem; font-weight: 700; color: #94a3b8;
+            padding: 20px 32px; background: #f8f9fc; border: 1px solid #e2e5ee;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== CTA ===== */
+        .cta { text-align: center; }
+        .cta-box {
+            background: #1a3a6b; padding: 72px 48px;
+            border: 1px solid #2d4f7c;
+        }
+        .cta-box h2 { font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 12px; }
+        .cta-box p { color: #93a8c7; font-size: 1rem; margin-bottom: 32px; }
+        .btn-light {
+            display: inline-block; padding: 14px 40px;
+            background: #fff; color: #1a3a6b; border: none;
+            font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-light:hover { background: #e2e8f0; }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: #0f172a; padding: 56px 0 24px;
+            color: #94a3b8; font-size: 0.85rem;
+        }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: #fff; margin-bottom: 16px; font-size: 0.92rem; font-weight: 600; }
+        .footer-col li { margin-bottom: 8px; }
+        .footer-col a { transition: color 0.2s; }
+        .footer-col a:hover { color: #fff; }
+        .footer-bottom {
+            text-align: center; padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* ===== Fade-in Animation ===== */
+        .fade-in {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== Mobile ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero .container { flex-direction: column; gap: 40px; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-actions { flex-direction: column; align-items: flex-start; }
+            .hero-stats { grid-template-columns: 1fr 1fr; }
+            .courses-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .stats-row { flex-direction: column; gap: 32px; }
+            .stat-divider { width: 60px; height: 1px; align-self: center; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .timeline::before { left: 28px; }
+            .timeline-item, .timeline-item:nth-child(even) { flex-direction: row; }
+            .timeline-dot { margin: 10px auto 10px 20px; }
+            .timeline-content { width: calc(100% - 56px); }
+            .partner-logos { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">百战<span class="accent">程序员</span></a>
+            <ul class="nav-links">
+                <li><a href="#courses">课程体系</a></li>
+                <li><a href="#features">教学优势</a></li>
+                <li><a href="#roadmap">成长路径</a></li>
+                <li><a href="#testimonials">学员故事</a></li>
+                <li><a href="#cta" class="btn-primary">免费试学</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text fade-in">
+                <div class="hero-badge">10 年 IT 教育品牌</div>
+                <h1>百战成材<br><span class="accent">码上未来</span></h1>
+                <p>汇聚一线大厂资深讲师，系统化课程覆盖 Java、Python、前端、AI 等热门方向。零基础到就业，一站打通。</p>
+                <div class="hero-actions">
+                    <a href="#courses" class="btn-primary">查看课程</a>
+                    <a href="#cta" class="btn-outline">预约试听</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in">
+                <div class="hero-stats">
+                    <div class="hero-stat-item">
+                        <span class="num">50W+</span><span class="label">累计毕业学员</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="num">98%</span><span class="label">学员就业率</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="num">15K+</span><span class="label">平均起薪/月</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="num">3000+</span><span class="label">合作企业</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Courses ===== -->
+    <section class="section" id="courses">
+        <div class="container">
+            <div class="section-header center fade-in">
+                <div class="section-label">课程体系</div>
+                <h2>覆盖企业最需要的技术栈</h2>
+                <p>6 大热门方向，从入门到就业，系统化学习路径</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card fade-in">
+                    <div class="course-icon">☕</div>
+                    <h3>Java 全栈开发</h3>
+                    <p>Spring Boot / 微服务 / 高并发实战，对标阿里 P6 能力模型</p>
+                    <div class="course-tags">
+                        <span class="tag">Spring Boot</span><span class="tag">微服务</span><span class="tag">MySQL</span>
+                    </div>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon">🐍</div>
+                    <h3>Python 人工智能</h3>
+                    <p>机器学习、深度学习、NLP，从 Python 基础到 AI 算法落地</p>
+                    <div class="course-tags">
+                        <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">LLM</span>
+                    </div>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon">⚛️</div>
+                    <h3>前端全栈进阶</h3>
+                    <p>React / Vue3 / TypeScript / Node.js，大前端工程师养成</p>
+                    <div class="course-tags">
+                        <span class="tag">React</span><span class="tag">Vue3</span><span class="tag">TypeScript</span>
+                    </div>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon">☁️</div>
+                    <h3>云计算与 DevOps</h3>
+                    <p>Docker / K8s / CI/CD / 云原生，打通开发运维全链路</p>
+                    <div class="course-tags">
+                        <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Jenkins</span>
+                    </div>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon">📱</div>
+                    <h3>移动端开发</h3>
+                    <p>Flutter / React Native / 小程序，跨平台开发一套搞定</p>
+                    <div class="course-tags">
+                        <span class="tag">Flutter</span><span class="tag">React Native</span><span class="tag">小程序</span>
+                    </div>
+                </div>
+                <div class="course-card fade-in">
+                    <div class="course-icon">📊</div>
+                    <h3>大数据与数据分析</h3>
+                    <p>Hadoop / Spark / Flink，海量数据的存储、计算与可视化</p>
+                    <div class="course-tags">
+                        <span class="tag">Spark</span><span class="tag">Flink</span><span class="tag">Hadoop</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="section section-alt" id="features">
+        <div class="container">
+            <div class="section-header center fade-in">
+                <div class="section-label">教学优势</div>
+                <h2>为什么选择百战</h2>
+                <p>8 大核心优势，保障你的学习效果与就业结果</p>
+            </div>
+            <div class="features-grid fade-in">
+                <div class="feature-card">
+                    <span class="feature-icon">👨‍🏫</span>
+                    <h3>大厂讲师</h3>
+                    <p>BAT、TMD 一线在职技术专家授课</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💻</span>
+                    <h3>项目驱动</h3>
+                    <p>20+ 企业级实战项目丰富简历</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3>1v1 辅导</h3>
+                    <p>专属导师作业批改 + 模拟面试</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🤝</span>
+                    <h3>就业保障</h3>
+                    <p>3000+ 合作企业，简历直达 HR</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🕐</span>
+                    <h3>灵活学习</h3>
+                    <p>直播 + 录播 + 回放任意切换</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🏆</span>
+                    <h3>终身学习</h3>
+                    <p>一次报名永久观看，课程持续更新</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📝</span>
+                    <h3>实战刷题</h3>
+                    <p>2000+ 题库 + OJ 系统助力面试</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🌐</span>
+                    <h3>技术社区</h3>
+                    <p>万人社群，内推机会即时获取</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Roadmap ===== -->
+    <section class="section roadmap" id="roadmap">
+        <div class="container">
+            <div class="section-header center fade-in">
+                <div class="section-label">成长路径</div>
+                <h2>从零基础到高级工程师</h2>
+                <p>四个阶段，每一步都有专业导师陪伴</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase">Phase 1</div>
+                        <h3>夯实基础</h3>
+                        <p>编程语言核心 + 数据结构与算法 + 计算机基础，打下扎实基本功</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase">Phase 2</div>
+                        <h3>框架进阶</h3>
+                        <p>主流框架深度使用 + 项目实战，具备独立开发能力</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase">Phase 3</div>
+                        <h3>企业实战</h3>
+                        <p>大型项目协作 + 性能优化 + 系统设计，达到企业用人标准</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase">Phase 4</div>
+                        <h3>高薪就业</h3>
+                        <p>简历优化 + 模拟面试 + 企业内推，拿下心仪 offer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Banner -->
+            <div class="stats-banner fade-in">
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>50万+</h3><span>累计服务学员</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3>3000+</h3><span>合作企业</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3>98%</h3><span>学员满意度</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <h3>80万+</h3><span>学员平均年薪</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-header center fade-in">
+                <div class="section-label">学员故事</div>
+                <h2>他们的改变，可以复制</h2>
+                <p>听听从这里走出去的学员怎么说</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"从零基础到拿到字节 offer，只用了 6 个月。导师的项目指导非常实战，面试时项目经验加分很多。"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">张</div>
+                        <div class="info"><h4>张同学</h4><span>Java 全栈班 · 入职字节跳动</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"转行最怕学完找不到工作，百战的就业老师帮我内推了 5 家公司，最终拿了 3 个 offer。"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">李</div>
+                        <div class="info"><h4>李同学</h4><span>前端进阶班 · 入职美团</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"课程内容真的很硬核，不是那种只教你调 API 的，而是深入到底层原理，面试时跟面试官聊得很深。"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">王</div>
+                        <div class="info"><h4>王同学</h4><span>Python AI 班 · 入职百度</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Partners ===== -->
+    <section class="section partners">
+        <div class="container">
+            <div class="section-header center fade-in">
+                <div class="section-label">合作伙伴</div>
+                <h2>企业信赖的选择</h2>
+            </div>
+            <div class="partner-logos fade-in">
+                <div class="partner-logo">字节跳动</div>
+                <div class="partner-logo">阿里巴巴</div>
+                <div class="partner-logo">腾讯</div>
+                <div class="partner-logo">美团</div>
+                <div class="partner-logo">百度</div>
+                <div class="partner-logo">京东</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section cta" id="cta">
+        <div class="container">
+            <div class="cta-box fade-in">
+                <h2>准备好改变了吗？</h2>
+                <p>现在报名即可免费试学 7 天，不满意全额退款</p>
+                <a href="#" class="btn-light">立即免费试学</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>百战程序员</h4>
+                    <p>专注 IT 职业教育 10 年，以"实战驱动、就业导向"为教学理念，帮助每一位学员用技术改变人生。</p>
+                </div>
+                <div class="footer-col">
+                    <h4>课程导航</h4>
+                    <ul>
+                        <li><a href="#">Java 全栈</a></li>
+                        <li><a href="#">Python AI</a></li>
+                        <li><a href="#">前端进阶</a></li>
+                        <li><a href="#">全部课程</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">师资团队</a></li>
+                        <li><a href="#">就业案例</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系方式</h4>
+                    <ul>
+                        <li>📧 contact@baizhan.com</li>
+                        <li>📞 400-xxx-xxxx</li>
+                        <li>📍 北京 · 上海 · 深圳 · 杭州</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 百战程序员 版权所有 | 京ICP备xxxxxxxx号</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
